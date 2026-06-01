@@ -1,0 +1,20 @@
+{
+  "labels": [
+    { "name": "bug", "color": "d73a4a", "description": "Something is broken" },
+    { "name": "enhancement", "color": "a2eeef", "description": "New feature or improvement" },
+    { "name": "documentation", "color": "0075ca", "description": "Docs only changes" },
+    { "name": "security", "color": "b60205", "description": "Security-related" },
+    { "name": "learning", "color": "7057ff", "description": "Part of the learning curriculum" },
+    { "name": "week-1", "color": "c5def5", "description": "Week 1: Foundation" },
+    { "name": "week-2", "color": "c5def5", "description": "Week 2: Auth & API Keys" },
+    { "name": "week-3", "color": "c5def5", "description": "Week 3: Payments & Idempotency" },
+    { "name": "week-4", "color": "c5def5", "description": "Week 4: Ledger, Webhooks, Dashboard" },
+    { "name": "week-5", "color": "c5def5", "description": "Week 5: QA, Security, Deploy" },
+    { "name": "good first issue", "color": "7fef10", "description": "Easy enough for newcomers" },
+    { "name": "help wanted", "color": "008672", "description": "Extra attention needed" },
+    { "name": "dependencies", "color": "0366d6", "description": "Dep updates" },
+    { "name": "automated", "color": "ededed", "description": "Bot-generated" },
+    { "name": "needs-triage", "color": "fbca04", "description": "Awaiting review" },
+    { "name": "wontfix", "color": "ffffff", "description": "Will not be worked on" }
+  ]
+}

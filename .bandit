@@ -1,0 +1,8 @@
+# Bandit configuration — see https://bandit.readthedocs.io/
+exclude_dirs:
+  - migrations
+  - tests
+  - .venv
+  - src/config
+skips:
+  - B101  # assert (used in tests)

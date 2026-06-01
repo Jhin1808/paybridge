@@ -1,0 +1,32 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PayBridge{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@2.0.0" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    [hx-cloak] { display: none !important; }
+    body { font-family: ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="{% url 'dashboard-org-list' %}" class="text-xl font-semibold text-indigo-600">PayBridge</a>
+      <nav class="flex items-center gap-4 text-sm">
+        {% if user.is_authenticated %}
+          <span class="text-slate-500">{{ user.email }}</span>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+            <button class="text-slate-500 hover:text-slate-900">Sign out</button>
+          </form>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="max-w-5xl mx-auto px-6 py-10">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

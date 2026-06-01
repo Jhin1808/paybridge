@@ -1,0 +1,33 @@
+{% load dashboard_extras %}
+<table class="w-full bg-white shadow rounded-lg overflow-hidden">
+  <thead class="bg-slate-100 text-left text-sm text-slate-600">
+    <tr>
+      <th class="px-4 py-2">Amount</th>
+      <th class="px-4 py-2">Status</th>
+      <th class="px-4 py-2">Customer</th>
+      <th class="px-4 py-2">Created</th>
+      <th class="px-4 py-2">Action</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-slate-200 text-sm">
+    {% for intent in intents %}
+    <tr id="intent-{{ intent.id }}">
+      <td class="px-4 py-2 font-mono">{{ intent.amount_cents|cents_to_dollars }} {{ intent.currency }}</td>
+      <td class="px-4 py-2"><span class="px-2 py-0.5 rounded text-xs {{ intent.status|status_badge }}">{{ intent.status }}</span></td>
+      <td class="px-4 py-2">{{ intent.customer_email|default:"—" }}</td>
+      <td class="px-4 py-2 text-slate-500">{{ intent.created_at|date:"Y-m-d H:i" }}</td>
+      <td class="px-4 py-2">
+        {% if intent.status == "succeeded" %}
+        <button hx-post="{% url 'dashboard-payment-refund' org_slug=org.slug intent_id=intent.id %}"
+                hx-confirm="Refund {{ intent.amount_cents|cents_to_dollars }}?"
+                hx-target="#intent-{{ intent.id }}"
+                hx-swap="outerHTML"
+                class="text-rose-600 hover:underline">Refund</button>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">No payments yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

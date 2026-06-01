@@ -1,0 +1,59 @@
+# Fly.io configuration — see https://fly.io/docs/reference/configuration/
+# Deploy:   fly launch --copy-config  (first time)
+#           fly deploy                   (subsequent)
+#           fly secrets set DJANGO_SECRET_KEY=... JWT_SIGNING_KEY=...
+#           fly postgres create --name paybridge-db
+#           fly postgres attach paybridge-db
+
+app = "paybridge"
+primary_region = "sea"  # Seattle! Aligns with job-search region.
+
+[build]
+  dockerfile = "Dockerfile"
+  target = "prod"
+
+[env]
+  DJANGO_SETTINGS_MODULE = "config.settings.prod"
+  PORT = "8000"
+  WEB_CONCURRENCY = "3"
+  PYTHONUNBUFFERED = "1"
+
+[deploy]
+  release_command = "python manage.py migrate --noinput && python manage.py collectstatic --noinput"
+  strategy = "rolling"
+
+[[services]]
+  internal_port = 8000
+  protocol = "tcp"
+  auto_stop_machines = false  # keep running on free tier
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 100
+    soft_limit = 80
+
+  [[services.tcp_checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "10s"
+
+  [[services.http_checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/health/"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"

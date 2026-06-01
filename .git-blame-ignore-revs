@@ -1,0 +1,8 @@
+# Ignore the initial scaffold commit in git blame.
+# Format: <commit-sha> <reason>
+#
+# This file lets `git blame` skip the bulk scaffold commit so your
+# individual feature commits get full credit. Add new lines when you
+# make large reformatting or rename commits.
+#
+# Run `git log --format='%H %s' --no-walk` to find SHAs.
